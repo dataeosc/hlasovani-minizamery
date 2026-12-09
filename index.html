@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Výsledky hlasování o výstupech minizáměrů – výzva č. 2 | EOSC CZ</title>
+<meta name="description" content="Přehled výsledků hlasování o výstupech minizáměrů výzvy č. 2 národní iniciativy EOSC CZ.">
+<style>
+:root{
+  --color-fg:#1a1a1a;--color-fg-muted:#5f5f5f;--color-bg:#ffffff;--color-panel:#ffffff;--color-border-line:#e4e4e3;
+  --color-ok:#008691;--color-warn:#b26b00;--color-bad:#e5486e;
+  --font-anthropic-sans:Arial,"Helvetica Neue",Helvetica,sans-serif;--font-anthropic-serif:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-gap-xl:24px;
+  --cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-pad-xl:24px;--cds-radius:6px;
+  --cds-chart-grid:#ececeb;--cds-chart-axis:#c9c9c7;--cds-chart-reference:#7a7a7a;--cds-text-secondary:#5f5f5f;
+  --cds-surface-popover:#ffffff;--cds-border:#d6d6d4;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{--color-fg:#ececec;--color-fg-muted:#a8a8a8;--color-bg:#141414;--color-panel:#1d1d1d;--color-border-line:#333;
+    --cds-chart-grid:#2c2c2c;--cds-chart-axis:#4a4a4a;--cds-chart-reference:#9a9a9a;--cds-text-secondary:#a8a8a8;
+    --cds-surface-popover:#262626;--cds-border:#3a3a3a;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.5)}
+}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.45}
+#dash-root{max-width:1320px;margin:0 auto;padding:28px 24px 40px}
+.dash-select{font:inherit;font-size:14px;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:7px 10px;min-width:180px}
+.ev-filters label{max-width:100%;min-width:0}.dash-select{max-width:100%;text-overflow:ellipsis}
+.dash-skeleton{color:transparent!important;background:var(--color-border-line);border-radius:4px;display:inline-block;min-width:3ch}
+.site-foot{max-width:1320px;margin:0 auto;padding:0 24px 32px;font-size:12px;color:var(--color-fg-muted)}
+.site-foot a{color:inherit}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="shim.js"></script>
+</head>
+<body>
+<div id="dash-root" lang="cs">
+<style>
+.ev{--ev-ano:#008691;--ev-ne:#E5486E;--ev-zdrz:color-mix(in srgb,var(--color-fg) 24%,var(--color-bg));--ev-accent:#008691;display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-variant-numeric:tabular-nums}
+.ev-head{display:flex;flex-direction:column;gap:var(--cds-gap-sm);border-top:4px solid var(--ev-accent);padding-top:var(--cds-pad-md)}
+.ev-brand{font-size:var(--cds-font-size-caption);color:var(--ev-accent);font-weight:var(--cds-font-weight-medium);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.ev-brand i{display:inline-block;width:18px;height:9px;border-radius:5px;border:2px solid var(--ev-accent);border-right-color:var(--ev-ne)}
+.ev-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.2}
+.ev-lede{margin:0;max-width:72ch;color:var(--color-fg)}
+.ev-note{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ev-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end}
+.ev-filters label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ev-org{max-width:min(100%,360px)}
+.ev-btn{font:inherit;font-size:var(--cds-font-size-caption);background:none;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:6px 12px;color:var(--color-fg);cursor:pointer}
+.ev-btn:hover{border-color:var(--ev-accent);color:var(--ev-accent)}
+.ev-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.ev-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:4px;min-width:0}
+.ev-kpi-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;align-items:center;gap:6px}
+.ev-kpi-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.15;white-space:nowrap}
+.ev-kpi-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ev-sw{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.ev-sw.a{background:var(--ev-ano)}.ev-sw.z{background:var(--ev-zdrz)}.ev-sw.n{background:var(--ev-ne)}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--cds-gap-lg)}
+.ev-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.ev-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.ev-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ev-legend span{display:inline-flex;align-items:center;gap:6px}
+.ev-chart{position:relative;min-height:220px}
+.ev-chart svg{display:block;width:100%;overflow:visible}
+.ev-chart text{font-family:var(--font-anthropic-sans);font-size:12px;fill:var(--color-fg)}
+.ev-chart .mut{fill:var(--cds-text-secondary)}
+.ev-chart .axis text{fill:var(--cds-text-secondary);font-size:11px}
+.ev-chart .axis path,.ev-chart .axis line{stroke:var(--cds-chart-axis)}
+.ev-chart .grid line{stroke:var(--cds-chart-grid)}
+.ev-chart .grid path{display:none}
+.ev-row{cursor:pointer}
+.ev-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);max-width:300px;z-index:5;line-height:1.4}
+.ev-tip b{font-weight:var(--cds-font-weight-medium)}
+.ev-tip .m{color:var(--cds-text-secondary)}
+.ev-tabs{display:flex;gap:4px;border-bottom:1px solid var(--color-border-line);flex-wrap:wrap}
+.ev-tab{font:inherit;background:none;border:none;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;color:var(--color-fg-muted)}
+.ev-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--ev-accent);font-weight:var(--cds-font-weight-medium)}
+.ev-tools{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;justify-content:space-between}
+.ev-search{font:inherit;font-size:var(--cds-font-size-caption);padding:7px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);min-width:min(100%,320px)}
+.ev-tw{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.ev-t{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.ev-t th,.ev-t td{padding:7px 10px;border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:top}
+.ev-t th{position:sticky;top:0;background:var(--color-panel);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);white-space:nowrap;cursor:pointer;user-select:none}
+.ev-t th[aria-sort="ascending"]::after{content:" ▲";font-size:9px}
+.ev-t th[aria-sort="descending"]::after{content:" ▼";font-size:9px}
+.ev-t td.num,.ev-t th.num{text-align:right;white-space:nowrap}
+.ev-t .ps{font-weight:var(--cds-font-weight-medium);color:var(--ev-accent);white-space:nowrap}
+.ev-t .sub{display:block;color:var(--color-fg-muted);margin-top:2px}
+.ev-t tr.low td:first-child{box-shadow:inset 3px 0 0 var(--ev-ne)}
+.ev-flag{color:var(--ev-ne);font-weight:var(--cds-font-weight-medium)}
+.ev-t td.ev-ok{color:var(--ev-ano);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.ev-t td.ev-flag{white-space:nowrap}
+.ev-bar{display:flex;height:10px;width:140px;gap:2px;margin-top:3px}
+.ev-bar i{display:block;height:100%}
+.ev-bar i.a{background:var(--ev-ano);border-radius:3px 0 0 3px}.ev-bar i.z{background:var(--ev-zdrz)}.ev-bar i.n{background:var(--ev-ne);border-radius:0 3px 3px 0}
+.ev-empty{color:var(--color-fg-muted);padding:var(--cds-pad-md)}
+details.ev-def{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+details.ev-def summary{cursor:pointer}
+@media print{.ev-filters button,.ev-tabs,.ev-search{display:none}.ev-t th{position:static}.ev-panel{break-before:page}}
+</style>
+
+<div class="ev">
+  <header class="ev-head" id="prehled">
+    <div class="ev-brand"><i></i>EOSC CZ · Výzva č. 2</div>
+    <h1 class="ev-title">Výsledky hlasování o výstupech minizáměrů</h1>
+    <p class="ev-lede"><span class="ev-l-all">Všech <b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="vystupy" data-row="0">—</b> výstupů ve výběru prošlo: splnily kvórum i podmínku schválení.</span><span class="ev-l-some" hidden>Prošlo <b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="proslo" data-row="0">—</b> z <b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="vystupy" data-row="0">—</b> výstupů ve výběru.</span> Ano tvoří <b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="ano_platne_pct" data-row="0" data-fmt="pct">—</b> platných hlasů, průměrná účast je <b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="ucast_prumer" data-row="0" data-fmt="pct">—</b> (nejnižší <b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="ucast_min" data-row="0" data-fmt="pct">—</b>).<span data-draw="lede_switch"></span></p>
+    <p class="ev-note">Kvórum: hlasovalo alespoň <span data-draw="c_kvorum">—</span> oprávněných voličů (bez členů z instituce žadatele kvůli střetu zájmů). Schválení: Ano alespoň <span data-draw="c_schval">—</span> platných hlasů, tj. z Ano + Ne; „Zdržuji se“ se nepočítá.</p>
+  </header>
+
+  <div class="ev-filters" id="filtry">
+    <label>Pracovní skupina
+      <select class="dash-select" data-draw="f_ps" data-source="vystupy" aria-label="Pracovní skupina"></select>
+    </label>
+    <label>Typ výstupu
+      <select class="dash-select" data-draw="f_typ" data-source="vystupy" aria-label="Typ výstupu"></select>
+    </label>
+    <label>Instituce (žadatel)
+      <select class="dash-select ev-org" data-draw="f_org" data-source="vystupy" aria-label="Instituce"></select>
+    </label>
+    <button class="ev-btn ev-reset" type="button">Zrušit filtry</button>
+  </div>
+
+  <section class="ev-kpis" id="souhrn">
+    <div class="ev-kpi" id="k-vystupy">
+      <span class="ev-kpi-l">Výstupy</span>
+      <span class="ev-kpi-v dash-skeleton" data-draw="kpi" data-source="kpi" data-field="vystupy" data-row="0">—</span>
+      <span class="ev-kpi-s">v <span data-draw="kpi" data-source="kpi" data-field="minizamery" data-row="0">—</span> minizáměrech</span>
+    </div>
+    <div class="ev-kpi" id="k-proslo">
+      <span class="ev-kpi-l">Prošlo</span>
+      <span class="ev-kpi-v dash-skeleton" data-draw="kpi" data-source="kpi" data-field="proslo" data-row="0">—</span>
+      <span class="ev-kpi-s">kvórum i schválení splněno</span>
+    </div>
+    <div class="ev-kpi" id="k-ano">
+      <span class="ev-kpi-l"><i class="ev-sw a"></i>Ano z platných hlasů</span>
+      <span class="ev-kpi-v dash-skeleton" data-draw="kpi" data-source="kpi" data-field="ano_platne_pct" data-row="0" data-fmt="pct">—</span>
+      <span class="ev-kpi-s"><span data-draw="kpi" data-source="kpi" data-field="ano" data-row="0">—</span> Ano · <span data-draw="kpi" data-source="kpi" data-field="ne" data-row="0">—</span> Ne</span>
+    </div>
+    <div class="ev-kpi" id="k-zdrz">
+      <span class="ev-kpi-l"><i class="ev-sw z"></i>Zdržuji se</span>
+      <span class="ev-kpi-v dash-skeleton" data-draw="kpi" data-source="kpi" data-field="zdrz" data-row="0">—</span>
+      <span class="ev-kpi-s"><span data-draw="kpi" data-source="kpi" data-field="zdrz_pct" data-row="0" data-fmt="pct">—</span> odevzdaných hlasů, nepočítá se</span>
+    </div>
+    <div class="ev-kpi" id="k-hlasy">
+      <span class="ev-kpi-l">Odevzdané hlasy</span>
+      <span class="ev-kpi-v dash-skeleton" data-draw="kpi" data-source="kpi" data-field="hlasy" data-row="0">—</span>
+      <span class="ev-kpi-s">součet přes všechny výstupy</span>
+    </div>
+    <div class="ev-kpi" id="k-ucast">
+      <span class="ev-kpi-l">Průměrná účast</span>
+      <span class="ev-kpi-v dash-skeleton" data-draw="kpi" data-source="kpi" data-field="ucast_prumer" data-row="0" data-fmt="pct">—</span>
+      <span class="ev-kpi-s">rozpětí <span data-draw="kpi" data-source="kpi" data-field="ucast_min" data-row="0" data-fmt="pct">—</span> – <span data-draw="kpi" data-source="kpi" data-field="ucast_max" data-row="0" data-fmt="pct">—</span>, kvórum <span data-draw="c_kvorum">—</span></span>
+    </div>
+  </section>
+
+  <div class="ev-legend" id="legenda">
+    <span><i class="ev-sw a"></i>Ano</span>
+    <span><i class="ev-sw z"></i>Zdržuji se</span>
+    <span><i class="ev-sw n"></i>Ne</span>
+  </div>
+
+  <section class="ev-grid">
+    <div class="ev-card" id="graf-ps">
+      <h2 class="ev-h2">Podle pracovní skupiny</h2>
+      <p class="ev-note">Pruh = všechny odevzdané hlasy; číslo vpravo = Ano z platných hlasů. Kliknutím na řádek vyfiltrujete celou stránku.</p>
+      <div class="ev-chart" data-draw="ch_ps" data-source="by_ps"></div>
+    </div>
+    <div class="ev-card" id="graf-typ">
+      <h2 class="ev-h2">Podle typu výstupu</h2>
+      <p class="ev-note">Pruh = všechny odevzdané hlasy; číslo vpravo = Ano z platných hlasů. Kliknutím na řádek vyfiltrujete typ výstupu.</p>
+      <div class="ev-chart" data-draw="ch_typ" data-source="by_typ"></div>
+    </div>
+  </section>
+
+  <section class="ev-card" id="tabulky">
+    <div class="ev-tabs" role="tablist">
+      <button class="ev-tab" type="button" role="tab" aria-selected="true" data-tab="vystupy">Jednotlivé výstupy</button>
+      <button class="ev-tab" type="button" role="tab" aria-selected="false" data-tab="minizamery">Minizáměry</button>
+    </div>
+    <div class="ev-tools">
+      <input class="ev-search" type="search" placeholder="Hledat výstup, minizáměr nebo organizaci" aria-label="Hledat v tabulce">
+      <span class="ev-note">▲ / ▼ řazení kliknutím na záhlaví sloupce</span>
+    </div>
+
+    <div class="ev-panel" id="vystupy" data-panel="vystupy">
+      <div class="ev-tw">
+        <table class="ev-t" data-source="vystupy" data-row-key="id">
+          <thead><tr>
+            <th data-field="ps" data-sort="ps">PS</th>
+            <th data-field="typ" data-sort="typ">Typ</th>
+            <th data-field="vystup" data-sort="vystup">Výstup / minizáměr</th>
+            <th data-sort="ano_pct">Rozložení hlasů</th>
+            <th class="num" data-field="ano" data-sort="ano">Ano</th>
+            <th class="num" data-field="zdrz" data-sort="zdrz">Zdrž.</th>
+            <th class="num" data-field="ne" data-sort="ne">Ne</th>
+            <th class="num" data-field="ano_platne_pct" data-sort="ano_platne_pct">Ano z platných</th>
+            <th class="num" data-field="ucast" data-sort="ucast">Účast</th>
+            <th data-sort="proslo">Výsledek</th>
+          </tr></thead>
+          <tbody data-draw="tbl_v"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ev-panel" id="minizamery" data-panel="minizamery" hidden>
+      <div class="ev-tw">
+        <table class="ev-t" data-source="projekty" data-row-key="projekt">
+          <thead><tr>
+            <th data-field="ps" data-sort="ps">PS</th>
+            <th data-field="projekt" data-sort="projekt">Minizáměr / organizace</th>
+            <th class="num" data-field="vystupy" data-sort="vystupy">Výstupy</th>
+            <th class="num" data-field="proslo" data-sort="proslo">Prošlo</th>
+            <th data-sort="ano_platne_pct">Rozložení hlasů</th>
+            <th class="num" data-field="ano_platne_pct" data-sort="ano_platne_pct">Ano z platných</th>
+            <th class="num" data-field="min_ano_platne_pct" data-sort="min_ano_platne_pct">Nejnižší Ano z platných</th>
+            <th class="num" data-field="ucast_prumer" data-sort="ucast_prumer">Prům. účast</th>
+          </tr></thead>
+          <tbody data-draw="tbl_p"></tbody>
+        </table>
+      </div>
+      <p class="ev-note">U minizáměru se hlasy sčítají přes všechny jeho výstupy; „Nejnižší Ano z platných“ ukazuje nejslabší výstup.</p>
+    </div>
+  </section>
+
+  <section class="ev-card" id="graf-vystupy">
+    <h2 class="ev-h2">Každý výstup: Ano z platných hlasů a účast</h2>
+    <p class="ev-note">Jeden bod = jeden výstup. Čárkované čáry ukazují hranice: kvórum (svisle) a schválení (vodorovně). Výstup prošel, pokud leží vpravo nahoře; růžově by se zobrazil výstup, který neprošel.</p>
+    <div class="ev-chart" data-draw="ch_scatter" data-source="vystupy" style="min-height:300px"></div>
+  </section>
+
+  <details class="ev-def" id="definice">
+    <summary>Jak čísla vznikla</summary>
+    <p>Zdroj: soubor „Seznam žádostí o stanovisko, výzva č. 2“, list „vystupy“ – jeden řádek na výstup. Hlasovalo = Ano + Zdržuji se + Ne. Platné hlasy = Ano + Ne. Ano z platných = Ano / (Ano + Ne). Účast = Hlasovalo / Počet oprávněných voličů; počet oprávněných už nezahrnuje členy z instituce žadatele (vzorce typu 128 − 3 v tabulce). Výstup prošel, pokud účast dosáhla kvóra a Ano tvoří alespoň stanovený podíl platných hlasů. Souhrny za skupiny, typy a minizáměry sčítají hlasy přes výstupy; průměrná účast je prostý průměr účasti jednotlivých výstupů. Filtr instituce nabízí jen žadatele, kteří mají ve výzvě aspoň jeden výstup (v závorce počet výstupů); partneři konsorcií v podkladu uvedeni nejsou.</p>
+  </details>
+</div>
+
+<script>
+// Sdílené pomocníky (formát čísel v češtině)
+(function () {
+  const L = d3.formatLocale({decimal: ',', thousands: ' ', grouping: [3], currency: ['', '']});
+  const f1 = L.format('.1f'), fi = L.format(',d');
+  window.evFmt = {
+    pct: (v) => (v == null || isNaN(v) ? '—' : f1(v) + ' %'),
+    int: (v) => (v == null || isNaN(v) ? '—' : fi(v)),
+  };
+  window.EV_KVORUM = 30; // % oprávněných voličů, kteří musí hlasovat
+  window.EV_SCHVAL = 50; // % Ano z platných hlasů (Ano + Ne)
+  window.evPass = (x) => x.hlasovalo * 100 >= window.EV_KVORUM * x.opravneni && x.ano * 100 >= window.EV_SCHVAL * (x.ano + x.ne);
+  window.evState = {q: '', sortV: {key: null, dir: -1}, sortP: {key: null, dir: -1}};
+  window.evPS = (rows) => {
+    const c = d3.rollup(rows, (v) => v.length, (d) => d.ps);
+    return [...c.keys()].sort((a, b) => c.get(b) - c.get(a) || a.localeCompare(b, 'cs'));
+  };
+})();
+
+dash.calc('kpi', {
+  inputs: ['vystupy'],
+  title: 'Souhrn za výběr',
+  description: 'Počty, součty hlasů, podíly a počet výstupů, které prošly (kvórum a schválení), za výstupy ve zvoleném filtru.',
+  fn: (vystupy) => {
+    const p = dash.params();
+    const r = vystupy.filter((x) => (!p.ps || x.ps === p.ps) && (!p.typ || x.typ === p.typ) && (!p.org || x.organizace === p.org));
+    const sum = (k) => r.reduce((s, x) => s + x[k], 0);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const h = sum('hlasovalo'), a = sum('ano'), z = sum('zdrz'), n = sum('ne');
+    const uc = r.map((x) => x.ucast);
+    const pass = (x) => window.evPass(x); // kvórum EV_KVORUM % a schválení EV_SCHVAL % (viz konstanty nahoře)
+    return [{
+      vystupy: r.length,
+      minizamery: new Set(r.map((x) => x.projekt)).size,
+      hlasy: h, ano: a, zdrz: z, ne: n,
+      ano_platne_pct: a + n ? r1(a / (a + n) * 100) : null,
+      zdrz_pct: h ? r1(z / h * 100) : null,
+      ucast_prumer: r.length ? r1(uc.reduce((s, v) => s + v, 0) / r.length) : null,
+      ucast_min: r.length ? Math.min(...uc) : null,
+      ucast_max: r.length ? Math.max(...uc) : null,
+      proslo: r.filter(pass).length,
+      neproslo: r.filter((x) => !pass(x)).length,
+    }];
+  },
+});
+
+dash.calc('by_ps', {
+  inputs: ['vystupy'],
+  title: 'Hlasy podle pracovní skupiny',
+  description: 'Součty hlasů za každou pracovní skupinu (respektuje filtr typu výstupu a instituce).',
+  fn: (vystupy) => {
+    const p = dash.params();
+    const r = vystupy.filter((x) => (!p.typ || x.typ === p.typ) && (!p.org || x.organizace === p.org));
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const g = {};
+    r.forEach((x) => { (g[x.ps] = g[x.ps] || []).push(x); });
+    return Object.entries(g).map(([ps, L]) => {
+      const s = (k) => L.reduce((t, x) => t + x[k], 0);
+      const h = s('hlasovalo');
+      return {ps, vystupy: L.length, minizamery: new Set(L.map((x) => x.projekt)).size, hlasy: h,
+        ano: s('ano'), zdrz: s('zdrz'), ne: s('ne'),
+        ano_pct: r1(s('ano') / h * 100), zdrz_pct: r1(s('zdrz') / h * 100), ne_pct: r1(s('ne') / h * 100),
+        ano_platne_pct: r1(s('ano') / (s('ano') + s('ne')) * 100),
+        ucast_prumer: r1(L.reduce((t, x) => t + x.ucast, 0) / L.length)};
+    }).sort((a, b) => b.vystupy - a.vystupy || a.ps.localeCompare(b.ps));
+  },
+});
+
+dash.calc('by_typ', {
+  inputs: ['vystupy'],
+  title: 'Hlasy podle typu výstupu',
+  description: 'Součty hlasů za každý typ výstupu (respektuje filtr pracovní skupiny a instituce).',
+  fn: (vystupy) => {
+    const p = dash.params();
+    const r = vystupy.filter((x) => (!p.ps || x.ps === p.ps) && (!p.org || x.organizace === p.org));
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const g = {};
+    r.forEach((x) => { (g[x.typ] = g[x.typ] || []).push(x); });
+    return Object.entries(g).map(([typ, L]) => {
+      const s = (k) => L.reduce((t, x) => t + x[k], 0);
+      const h = s('hlasovalo');
+      return {typ, vystupy: L.length, hlasy: h, ano: s('ano'), zdrz: s('zdrz'), ne: s('ne'),
+        ano_pct: r1(s('ano') / h * 100), zdrz_pct: r1(s('zdrz') / h * 100), ne_pct: r1(s('ne') / h * 100),
+        ano_platne_pct: r1(s('ano') / (s('ano') + s('ne')) * 100),
+        ucast_prumer: r1(L.reduce((t, x) => t + x.ucast, 0) / L.length)};
+    }).sort((a, b) => b.vystupy - a.vystupy || a.typ.localeCompare(b.typ));
+  },
+});
+
+dash.calc('projekty', {
+  inputs: ['vystupy'],
+  title: 'Hlasy podle minizáměru',
+  description: 'Součty hlasů přes výstupy každého minizáměru (respektuje všechny filtry).',
+  fn: (vystupy) => {
+    const p = dash.params();
+    const r = vystupy.filter((x) => (!p.ps || x.ps === p.ps) && (!p.typ || x.typ === p.typ) && (!p.org || x.organizace === p.org));
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const g = {};
+    r.forEach((x) => { (g[x.projekt] = g[x.projekt] || []).push(x); });
+    return Object.entries(g).map(([projekt, L]) => {
+      const s = (k) => L.reduce((t, x) => t + x[k], 0);
+      const h = s('hlasovalo');
+      return {projekt, ps: L[0].ps, organizace: L[0].organizace, vystupy: L.length, hlasy: h,
+        ano: s('ano'), zdrz: s('zdrz'), ne: s('ne'),
+        ano_platne_pct: r1(s('ano') / (s('ano') + s('ne')) * 100),
+        min_ano_platne_pct: Math.min(...L.map((x) => x.ano_platne_pct)),
+        proslo: L.filter((x) => window.evPass(x)).length,
+        ucast_prumer: r1(L.reduce((t, x) => t + x.ucast, 0) / L.length)};
+    });
+  },
+});
+</script>
+
+<script>
+// Čísla v souhrnu a ve větě pod nadpisem
+dash.draw('kpi', (el) => {
+  const k = dash.data('kpi');
+  if (k.status !== 'ok' || !k.data || !k.data[0]) {
+    el.textContent = '—';
+    if (k.status !== 'loading') el.classList.remove('dash-skeleton');
+    return;
+  }
+  const v = k.data[0][el.dataset.field];
+  el.textContent = el.dataset.fmt === 'pct' ? evFmt.pct(v) : evFmt.int(v);
+  el.classList.remove('dash-skeleton');
+});
+
+dash.draw('lede_switch', (el) => {
+  const k = dash.data('kpi');
+  const all = !(k.status === 'ok' && k.data && k.data[0] && k.data[0].neproslo > 0);
+  const p = el.closest('.ev-lede');
+  if (!p) return;
+  p.querySelectorAll('.ev-l-all').forEach((s) => { s.hidden = !all; });
+  p.querySelectorAll('.ev-l-some').forEach((s) => { s.hidden = all; });
+});
+dash.draw('c_kvorum', (el) => { el.textContent = window.EV_KVORUM + '\u00a0%'; });
+dash.draw('c_schval', (el) => { el.textContent = window.EV_SCHVAL + '\u00a0%'; });
+
+// Filtry
+dash.draw('f_ps', (sel) => {
+  const g = dash.data('vystupy');
+  const opts = g.status === 'ok' ? evPS(g.data) : [];
+  sel.replaceChildren(new Option('Všechny skupiny', ''), ...opts.map((v) => new Option(v, v)));
+  sel.value = dash.params().ps || '';
+  sel.onchange = () => dash.setParams({ps: sel.value || null});
+});
+dash.draw('f_typ', (sel) => {
+  const g = dash.data('vystupy');
+  const opts = g.status === 'ok' ? [...new Set(g.data.map((x) => x.typ))].sort((a, b) => a.localeCompare(b, 'cs')) : [];
+  sel.replaceChildren(new Option('Všechny typy', ''), ...opts.map((v) => new Option(v, v)));
+  sel.value = dash.params().typ || '';
+  sel.onchange = () => dash.setParams({typ: sel.value || null});
+});
+dash.draw('f_org', (sel) => {
+  const g = dash.data('vystupy');
+  const cnt = new Map();
+  if (g.status === 'ok') g.data.forEach((x) => cnt.set(x.organizace, (cnt.get(x.organizace) || 0) + 1));
+  const opts = [...cnt.keys()].sort((a, b) => a.localeCompare(b, 'cs'));
+  sel.replaceChildren(new Option(`Všechny instituce (${opts.length})`, ''), ...opts.map((v) => new Option(`${v} (${cnt.get(v)})`, v)));
+  sel.value = dash.params().org || '';
+  sel.onchange = () => dash.setParams({org: sel.value || null});
+});
+document.querySelectorAll('.ev-reset').forEach((b) => b.addEventListener('click', () => dash.resetParams()));
+</script>
+
+<script>
+// Pruhové grafy (100 % skládané): pracovní skupina a typ výstupu
+window.evStackChart = function (el, srcId, key, param, subFn) {
+  const src = dash.data(srcId);
+  el.replaceChildren();
+  if (src.status === 'error') { const p = document.createElement('p'); p.className = 'ev-empty'; p.textContent = 'Data se nepodařilo načíst.'; el.append(p); return; }
+  if (src.status !== 'ok' || !src.data) { el.textContent = '—'; return; }
+  const rows = src.data;
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'ev-empty'; p.textContent = 'Ve výběru nejsou žádné výstupy.'; el.append(p); return; }
+  const sel = dash.params()[param] || '';
+  const W = Math.max(280, el.clientWidth);
+  const rowH = 46, top = 22, bottom = 6;
+  const narrow = W < 460;
+  const labelW = narrow ? 92 : 120, rightW = 104;
+  const H = top + rows.length * rowH + bottom;
+  const x = d3.scaleLinear().domain([0, 100]).range([labelW, W - rightW]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Podíl hlasů Ano, Zdržuji se a Ne podle kategorie');
+  const tip = d3.select(el).append('div').attr('class', 'ev-tip').style('display', 'none');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${top - 6})`)
+    .call(d3.axisTop(x).tickValues([0, 25, 50, 75, 100]).tickSize(-(rows.length * rowH)).tickFormat(''));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${top - 6})`)
+    .call(d3.axisTop(x).tickValues([0, 50, 100]).tickSize(0).tickFormat((d) => d + ' %'))
+    .call((g) => g.select('.domain').remove());
+  svg.append('text').attr('class', 'mut').attr('x', W).attr('y', top - 10).attr('text-anchor', 'end').style('font-size', '11px').text('Ano z platných');
+  const g = svg.selectAll('g.ev-row').data(rows).join('g').attr('class', 'ev-row')
+    .attr('transform', (d, i) => `translate(0,${top + i * rowH})`)
+    .style('opacity', (d) => (sel && d[key] !== sel ? 0.35 : 1));
+  g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rowH).attr('fill', 'transparent');
+  g.append('text').attr('x', labelW - 10).attr('y', 18).attr('text-anchor', 'end').style('font-weight', 600).text((d) => d[key]);
+  g.append('text').attr('class', 'mut').attr('x', labelW - 10).attr('y', 33).attr('text-anchor', 'end').style('font-size', '11px').text(subFn);
+  const bh = 20, by = 9, gap = 2;
+  g.each(function (d) {
+    const gg = d3.select(this);
+    const segs = [['ano', 'var(--ev-ano)'], ['zdrz', 'var(--ev-zdrz)'], ['ne', 'var(--ev-ne)']];
+    let acc = 0;
+    segs.forEach(([k, c], i) => {
+      const v = d[k] / d.hlasy * 100;
+      if (v <= 0) { acc += v; return; }
+      const x0 = x(acc) + (acc > 0 ? gap / 2 : 0), x1 = x(acc + v) - (acc + v < 99.999 ? gap / 2 : 0);
+      const w = Math.max(1, x1 - x0);
+      const first = acc === 0, last = acc + v >= 99.999;
+      const r = Math.min(4, w / 2);
+      const path = d3.path();
+      path.moveTo(x0 + (first ? r : 0), by);
+      path.lineTo(x0 + w - (last ? r : 0), by);
+      if (last) path.arcTo(x0 + w, by, x0 + w, by + r, r);
+      path.lineTo(x0 + w, by + bh - (last ? r : 0));
+      if (last) path.arcTo(x0 + w, by + bh, x0 + w - r, by + bh, r);
+      path.lineTo(x0 + (first ? r : 0), by + bh);
+      if (first) path.arcTo(x0, by + bh, x0, by + bh - r, r);
+      path.lineTo(x0, by + (first ? r : 0));
+      if (first) path.arcTo(x0, by, x0 + r, by, r);
+      path.closePath();
+      gg.append('path').attr('d', path.toString()).style('fill', c);
+      acc += v;
+    });
+    gg.append('text').attr('x', W).attr('y', by + 14).attr('text-anchor', 'end').text(evFmt.pct(d.ano_platne_pct));
+  });
+  g.on('mousemove', function (event, d) {
+    const [mx, my] = d3.pointer(event, el);
+    tip.style('display', 'block').selectAll('*').remove();
+    tip.append('b').text(d[key]);
+    tip.append('div').attr('class', 'm').text(subFn(d));
+    tip.append('div').text(`Ano z platných hlasů: ${evFmt.pct(d.ano_platne_pct)}`);
+    tip.append('div').text(`Ano ${evFmt.int(d.ano)} (${evFmt.pct(d.ano_pct)})`);
+    tip.append('div').text(`Zdržuji se ${evFmt.int(d.zdrz)} (${evFmt.pct(d.zdrz_pct)})`);
+    tip.append('div').text(`Ne ${evFmt.int(d.ne)} (${evFmt.pct(d.ne_pct)})`);
+    tip.append('div').attr('class', 'm').text(`Průměrná účast ${evFmt.pct(d.ucast_prumer)}`);
+    const tw = tip.node().offsetWidth;
+    tip.style('left', Math.min(Math.max(0, mx + 12), el.clientWidth - tw) + 'px').style('top', (my + 14) + 'px');
+  }).on('mouseleave', () => tip.style('display', 'none'))
+    .on('click', (event, d) => dash.setParams({[param]: sel === d[key] ? null : d[key]}));
+};
+
+dash.draw('ch_ps', (el) => evStackChart(el, 'by_ps', 'ps', 'ps', (d) => `${d.vystupy} výst. · ${d.minizamery} minizám.`));
+dash.draw('ch_typ', (el) => evStackChart(el, 'by_typ', 'typ', 'typ', (d) => `${d.vystupy} výst.`));
+</script>
+
+<script>
+// Bodový graf: každý výstup
+dash.draw('ch_scatter', (el) => {
+  const src = dash.data('vystupy');
+  el.replaceChildren();
+  if (src.status === 'error') { const p = document.createElement('p'); p.className = 'ev-empty'; p.textContent = 'Data se nepodařilo načíst.'; el.append(p); return; }
+  if (src.status !== 'ok') { el.textContent = '—'; return; }
+  const p = dash.params();
+  const rows = src.data.filter((x) => (!p.ps || x.ps === p.ps) && (!p.typ || x.typ === p.typ) && (!p.org || x.organizace === p.org));
+  if (!rows.length) { const e = document.createElement('p'); e.className = 'ev-empty'; e.textContent = 'Ve výběru nejsou žádné výstupy.'; el.append(e); return; }
+  const W = Math.max(280, el.clientWidth), H = 300;
+  const m = {l: 44, r: 12, t: 12, b: 36};
+  const KV = window.EV_KVORUM, SC = window.EV_SCHVAL;
+  const ext = d3.extent(src.data, (d) => d.ucast);
+  const xs = d3.scaleLinear().domain([Math.min(KV - 5, Math.floor(ext[0] / 5) * 5), Math.ceil(ext[1] / 5) * 5]).range([m.l, W - m.r]);
+  const ymin = Math.min(SC - 10, Math.floor(d3.min(src.data, (d) => d.ano_platne_pct) / 10) * 10);
+  const ys = d3.scaleLinear().domain([ymin, 100]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Bodový graf: Ano z platných hlasů proti účasti pro každý výstup, s hranicemi kvóra a schválení');
+  const tip = d3.select(el).append('div').attr('class', 'ev-tip').style('display', 'none');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(ys).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(xs).ticks(Math.min(8, Math.max(3, Math.floor(W / 110)))).tickFormat((d) => d + ' %'));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(ys).ticks(6).tickFormat((d) => d + ' %')).call((g) => g.select('.domain').remove());
+  svg.append('rect').attr('x', xs(KV)).attr('y', m.t).attr('width', Math.max(0, W - m.r - xs(KV))).attr('height', Math.max(0, ys(SC) - m.t))
+    .style('fill', 'var(--ev-ano)').style('fill-opacity', 0.06);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', ys(SC)).attr('y2', ys(SC))
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  svg.append('line').attr('x1', xs(KV)).attr('x2', xs(KV)).attr('y1', m.t).attr('y2', H - m.b)
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  svg.append('text').attr('class', 'mut').attr('x', xs(KV) + 4).attr('y', H - m.b - 6).style('font-size', '11px').text(`kvórum ${KV} %`);
+  svg.append('text').attr('class', 'mut').attr('x', W - m.r).attr('y', ys(SC) - 5).attr('text-anchor', 'end').style('font-size', '11px').text(`schválení ${SC} %`);
+  svg.append('text').attr('class', 'mut').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').style('font-size', '11px').text('Účast →');
+  svg.append('text').attr('class', 'mut').attr('x', m.l + 4).attr('y', m.t + 10).style('font-size', '11px').text('↑ Ano z platných hlasů');
+  const fail = (d) => !window.evPass(d);
+  const sorted = rows.slice().sort((a, b) => fail(a) - fail(b));
+  svg.append('g').selectAll('circle').data(sorted).join('circle')
+    .attr('cx', (d) => xs(d.ucast)).attr('cy', (d) => ys(Math.max(ymin, d.ano_platne_pct))).attr('r', 5)
+    .style('fill', (d) => (fail(d) ? 'var(--ev-ne)' : 'var(--ev-ano)')).style('fill-opacity', 0.8)
+    .style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+    .on('mousemove', function (event, d) {
+      d3.select(this).attr('r', 7);
+      const [mx, my] = d3.pointer(event, el);
+      tip.style('display', 'block').selectAll('*').remove();
+      tip.append('b').text(d.vystup);
+      tip.append('div').attr('class', 'm').text(`${d.ps} · ${d.typ} · ${d.projekt}`);
+      tip.append('div').text(`Ano ${d.ano} · Zdržuji se ${d.zdrz} · Ne ${d.ne}`);
+      tip.append('div').text(`Ano z platných ${evFmt.pct(d.ano_platne_pct)} · účast ${evFmt.pct(d.ucast)} (${d.hlasovalo} z ${d.opravneni})`);
+      tip.append('div').text(fail(d) ? 'Neprošlo' : 'Prošlo');
+      const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+      const left = mx + 14 + tw > el.clientWidth ? mx - tw - 14 : mx + 14;
+      tip.style('left', Math.max(0, left) + 'px').style('top', Math.max(0, Math.min(my + 14, H - th)) + 'px');
+    })
+    .on('mouseleave', function () { d3.select(this).attr('r', 5); tip.style('display', 'none'); });
+});
+</script>
+
+<script>
+// Tabulky
+window.evBar = function (d, hl) {
+  const wrap = document.createElement('div'); wrap.className = 'ev-bar';
+  [['a', d.ano], ['z', d.zdrz], ['n', d.ne]].forEach(([c, v]) => {
+    if (!v) return;
+    const i = document.createElement('i'); i.className = c; i.style.flex = String(v / hl); wrap.append(i);
+  });
+  const kids = wrap.children;
+  if (kids.length) { kids[0].style.borderTopLeftRadius = kids[0].style.borderBottomLeftRadius = '3px'; kids[kids.length - 1].style.borderTopRightRadius = kids[kids.length - 1].style.borderBottomRightRadius = '3px'; }
+  return wrap;
+};
+window.evTd = function (tr, text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.append(td); return td; };
+window.evMatch = function (q, ...vals) { if (!q) return true; const s = q.toLocaleLowerCase('cs'); return vals.some((v) => (v || '').toLocaleLowerCase('cs').includes(s)); };
+window.evSorter = function (rows, st, psOrder, deflt) {
+  if (!st.key) return rows.sort(deflt);
+  const k = st.key;
+  return rows.sort((a, b) => {
+    let c;
+    if (k === 'ps') c = psOrder.indexOf(a.ps) - psOrder.indexOf(b.ps);
+    else if (typeof a[k] === 'number') c = a[k] - b[k];
+    else c = String(a[k]).localeCompare(String(b[k]), 'cs');
+    return c * st.dir || deflt(a, b);
+  });
+};
+
+dash.draw('tbl_v', (tb) => {
+  const src = dash.data('vystupy');
+  tb.replaceChildren();
+  const msg = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.className = 'ev-empty'; td.textContent = t; tr.append(td); tb.append(tr); };
+  if (src.status === 'error') return msg('Data se nepodařilo načíst.');
+  if (src.status !== 'ok') return msg('Načítám…');
+  const p = dash.params();
+  const order = evPS(src.data);
+  let rows = src.data.filter((x) => (!p.ps || x.ps === p.ps) && (!p.typ || x.typ === p.typ) && (!p.org || x.organizace === p.org) && evMatch(evState.q, x.vystup, x.projekt, x.organizace));
+  rows = rows.map((x) => Object.assign({}, x, {proslo: evPass(x) ? 1 : 0}));
+  rows = evSorter(rows, evState.sortV, order, (a, b) => order.indexOf(a.ps) - order.indexOf(b.ps) || b.ano_platne_pct - a.ano_platne_pct || a.vystup.localeCompare(b.vystup, 'cs'));
+  if (!rows.length) return msg('Žádný výstup neodpovídá výběru.');
+  rows.forEach((d) => {
+    const tr = document.createElement('tr'); tr.dataset.key = d.id;
+    const low = !d.proslo;
+    if (low) tr.className = 'low';
+    evTd(tr, d.ps, 'ps');
+    evTd(tr, d.typ);
+    const td = evTd(tr, d.vystup);
+    const sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = d.projekt + ' · ' + d.organizace; td.append(sub);
+    const bt = document.createElement('td'); bt.append(evBar(d, d.hlasovalo)); tr.append(bt);
+    evTd(tr, d.ano, 'num'); evTd(tr, d.zdrz, 'num'); evTd(tr, d.ne, 'num');
+    const ap = evTd(tr, evFmt.pct(d.ano_platne_pct), 'num'); if (d.ano * 100 < EV_SCHVAL * (d.ano + d.ne)) ap.classList.add('ev-flag');
+    const uc = evTd(tr, evFmt.pct(d.ucast), 'num'); if (d.hlasovalo * 100 < EV_KVORUM * d.opravneni) uc.classList.add('ev-flag');
+    const res = evTd(tr, d.proslo ? '✓ prošlo' : '✗ neprošlo'); res.className = d.proslo ? 'ev-ok' : 'ev-flag';
+    tb.append(tr);
+  });
+  document.querySelectorAll('[data-panel="vystupy"] th[data-sort]').forEach((th) => {
+    th.setAttribute('aria-sort', evState.sortV.key === th.dataset.sort ? (evState.sortV.dir > 0 ? 'ascending' : 'descending') : 'none');
+  });
+});
+
+dash.draw('tbl_p', (tb) => {
+  const src = dash.data('projekty');
+  tb.replaceChildren();
+  const msg = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = 'ev-empty'; td.textContent = t; tr.append(td); tb.append(tr); };
+  if (src.status === 'error') return msg('Data se nepodařilo načíst.');
+  if (src.status !== 'ok' || !src.data) return msg('Načítám…');
+  const all = dash.data('vystupy');
+  const order = all.status === 'ok' ? evPS(all.data) : [];
+  let rows = src.data.filter((x) => evMatch(evState.q, x.projekt, x.organizace));
+  rows = evSorter(rows.slice(), evState.sortP, order, (a, b) => order.indexOf(a.ps) - order.indexOf(b.ps) || b.ano_platne_pct - a.ano_platne_pct || a.projekt.localeCompare(b.projekt, 'cs'));
+  if (!rows.length) return msg('Žádný minizáměr neodpovídá výběru.');
+  rows.forEach((d) => {
+    const tr = document.createElement('tr'); tr.dataset.key = d.projekt;
+    if (d.proslo < d.vystupy) tr.className = 'low';
+    evTd(tr, d.ps, 'ps');
+    const td = evTd(tr, d.projekt);
+    const sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = d.organizace; td.append(sub);
+    evTd(tr, d.vystupy, 'num');
+    const pr = evTd(tr, d.proslo, 'num'); pr.classList.add(d.proslo < d.vystupy ? 'ev-flag' : 'ev-ok');
+    const bt = document.createElement('td'); bt.append(evBar(d, d.hlasy)); tr.append(bt);
+    evTd(tr, evFmt.pct(d.ano_platne_pct), 'num');
+    const mn = evTd(tr, evFmt.pct(d.min_ano_platne_pct), 'num'); if (d.min_ano_platne_pct < EV_SCHVAL) mn.classList.add('ev-flag');
+    evTd(tr, evFmt.pct(d.ucast_prumer), 'num');
+    tb.append(tr);
+  });
+  document.querySelectorAll('[data-panel="minizamery"] th[data-sort]').forEach((th) => {
+    th.setAttribute('aria-sort', evState.sortP.key === th.dataset.sort ? (evState.sortP.dir > 0 ? 'ascending' : 'descending') : 'none');
+  });
+});
+
+// Ovládání: řazení, hledání, záložky, tisk
+document.querySelectorAll('.ev-panel').forEach((panel) => {
+  const which = panel.dataset.panel;
+  panel.querySelectorAll('th[data-sort]').forEach((th) => th.addEventListener('click', () => {
+    const st = which === 'vystupy' ? evState.sortV : evState.sortP;
+    const k = th.dataset.sort;
+    if (st.key === k) st.dir = -st.dir; else { st.key = k; st.dir = (k === 'ps' || k === 'typ' || k === 'vystup' || k === 'projekt') ? 1 : -1; }
+    dash.draw(which === 'vystupy' ? 'tbl_v' : 'tbl_p');
+  }));
+});
+document.querySelectorAll('.ev-search').forEach((inp) => inp.addEventListener('input', () => {
+  evState.q = inp.value.trim();
+  dash.draw('tbl_v'); dash.draw('tbl_p');
+}));
+const evOpenTab = (name) => {
+  document.querySelectorAll('.ev-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  document.querySelectorAll('.ev-panel').forEach((p) => { p.hidden = p.dataset.panel !== name; });
+};
+document.querySelectorAll('.ev-tab').forEach((b) => b.addEventListener('click', () => { evOpenTab(b.dataset.tab); dash.setLink(b.dataset.tab); }));
+if (location.hash === '#minizamery') evOpenTab('minizamery');
+window.addEventListener('beforeprint', () => document.querySelectorAll('.ev-panel').forEach((p) => { p.hidden = false; }));
+window.addEventListener('afterprint', () => {
+  const cur = document.querySelector('.ev-tab[aria-selected="true"]');
+  evOpenTab(cur ? cur.dataset.tab : 'vystupy');
+});
+</script>
+</div>
+<footer class="site-foot">Zdroj: Seznam žádostí o stanovisko, výzva č. 2 (list „vystupy“). Stav dat k 8. 12. 2026. Data ke stažení: <a href="data.json">data.json</a>.</footer>
+</body>
+</html>
