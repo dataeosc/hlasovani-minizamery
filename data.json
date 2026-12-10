@@ -1448,7 +1448,7 @@
   {
    "id": "r87",
    "ps": "HUMA",
-   "typ": "Neuvedeno",
+   "typ": "Dataset",
    "projekt": "Citizen Science v RapCor: zapojení rapperů do geografické, biografické a diskografické reprezentace komunity v databázi RapCor",
    "vystup": "Bio-disko-geografie hiphopové scény v Česku",
    "organizace": "Masarykova univerzita",
@@ -1720,7 +1720,7 @@
   {
    "id": "r103",
    "ps": "HUMA",
-   "typ": "Neuvedeno",
+   "typ": "Dataset",
    "projekt": "Dataset výzkumné dokumentace z výzkumu rondelu a okolí v Těšeticích-Kyjovicích",
    "vystup": "Otevřený dataset archivních dat z výzkumu rondelu a okolí v Těšeticích-Kyjovicích",
    "organizace": "Masarykova univerzita",
@@ -2617,6 +2617,10 @@
   {
    "label": "ano_platne_pct",
    "value": "Ano / (Ano + Ne) × 100, zaokrouhleno na 0,1"
+  },
+  {
+   "label": "typ",
+   "value": "U řádků r87, r103 typ v podkladu chyběl; doplněno „Dataset“ podle zadavatele (9. 12. 2026)"
   }
  ]
 }
